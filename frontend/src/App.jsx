@@ -124,6 +124,46 @@
 
 
 
+// import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+// import { AuthProvider, useAuth } from "./context/AuthContext";
+// import Navbar from "./components/Navbar";
+// import EventsDashboard from "./pages/EventsDashboard";
+// import MyBookings from "./pages/MyBookings";
+// import AdminDashboard from "./pages/AdminDashboard";
+// import { LoginPage, RegisterPage } from "./pages/AuthPages";
+
+// function ProtectedRoute({ children }) {
+//   const { user } = useAuth();
+//   return user ? children : <Navigate to="/login" replace />;
+// }
+
+// function AdminRoute({ children }) {
+//   const { user, isAdmin } = useAuth();
+//   if (!user) return <Navigate to="/login" replace />;
+//   return isAdmin ? children : <Navigate to="/" replace />;
+// }
+
+// export default function App() {
+//   return (
+//     <AuthProvider>
+//       <BrowserRouter>
+//         <div className="min-h-screen bg-slate-50">
+//           <Navbar />
+//           <Routes>
+//             <Route path="/login" element={<LoginPage />} />
+//             <Route path="/register" element={<RegisterPage />} />
+//             <Route path="/" element={<ProtectedRoute><EventsDashboard /></ProtectedRoute>} />
+//             <Route path="/bookings" element={<ProtectedRoute><MyBookings /></ProtectedRoute>} />
+//             <Route path="/admin" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
+//           </Routes>
+//         </div>
+//       </BrowserRouter>
+//     </AuthProvider>
+//   );
+// }
+
+
+
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import Navbar from "./components/Navbar";
@@ -143,20 +183,30 @@ function AdminRoute({ children }) {
   return isAdmin ? children : <Navigate to="/" replace />;
 }
 
+function AppLayout() {
+  const { user } = useAuth();
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col md:flex-row overflow-x-hidden">
+      {user && <Navbar />}
+      <main className="flex-1 w-full min-w-0">
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/" element={<ProtectedRoute><EventsDashboard /></ProtectedRoute>} />
+          <Route path="/bookings" element={<ProtectedRoute><MyBookings /></ProtectedRoute>} />
+          <Route path="/admin" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
+        </Routes>
+      </main>
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <div className="min-h-screen bg-slate-50">
-          <Navbar />
-          <Routes>
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
-            <Route path="/" element={<ProtectedRoute><EventsDashboard /></ProtectedRoute>} />
-            <Route path="/bookings" element={<ProtectedRoute><MyBookings /></ProtectedRoute>} />
-            <Route path="/admin" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
-          </Routes>
-        </div>
+        <AppLayout />
       </BrowserRouter>
     </AuthProvider>
   );
