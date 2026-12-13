@@ -4,9 +4,9 @@ EventPass is a full-stack Event Ticket Booking System built using Test-Driven De
 
 Live Demo
 
-Frontend Application (Netlify): event-booking-ticket.netlify.app (Update after deployment)
+Frontend Application (Netlify): event-booking-ticket.netlify.app
 
-Backend API & Swagger Docs (Render): https://event-booking-ticket-api.onrender.com/docs (Update after deployment)
+Backend API & Swagger Docs (Render): https://event-booking-ticket-api.onrender.com/docs 
 
 Key Features
 
